@@ -14,8 +14,13 @@ NAV.push(['links','Govt. Links','landmark']);
 GRP[1][1].push('links');
 Object.assign(G,{'Executive Committee':'કારોબારી સમિતિ','Govt. Links':'સરકારી લિંક્સ'});
 P.links=()=>head('links')+`<p style="color:var(--mut);margin-bottom:16px">Useful official links for residents.</p><div class="grid g2">${LINKS.map(lc).join('')}</div>`;
+/* ---- Google Map (location from your share link) ---- */
+const MAPLINK='https://maps.app.goo.gl/2y9neB2cL9X6BMx17';
+const MAP=`<div style="border-radius:12px;overflow:hidden;border:1px solid var(--bd)"><iframe title="Society location on Google Maps" src="https://maps.google.com/maps?q=23.2594611,72.6165258&z=17&output=embed" style="width:100%;height:100%;min-height:260px;aspect-ratio:16/9;border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><p style="margin-top:8px"><a href="${MAPLINK}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>`;
+const c0=P.contact;
+P.contact=()=>c0().replace('<div class="ph" style="margin-top:12px">Google Maps embed placeholder</div>',`<div style="margin-top:12px">${MAP}</div>`);
 const h0=P.home;
-P.home=()=>h0()+`<section><h2>Government Links</h2><div class="grid g2">${LINKS.map(lc).join('')}</div></section>`;
+P.home=()=>h0().replace('<div class="ph" style="aspect-ratio:16/9">Map placeholder (embed Google Maps)</div>',`<div>${MAP}</div>`)+`<section><h2>Government Links</h2><div class="grid g2">${LINKS.map(lc).join('')}</div></section>`;
 document.querySelector('footer .grid').insertAdjacentHTML('beforeend',`<div><h4>Government Links</h4>${LINKS.map(l=>`<a href="${l.u}" target="_blank" rel="noopener noreferrer">${l.n.includes('Municipal')?'Gandhinagar Municipal Corporation':'Collector Office, Gandhinagar'}</a>`).join('')}</div>`);
 
 /* ---- 3. Gujarati dictionary (exact text -> Gujarati). Add more lines to translate more. ---- */
@@ -33,7 +38,7 @@ const D={
 'Gandhinagar Municipal Corporation (GMC)':'ગાંધીનગર મહાનગરપાલિકા (GMC)','Gandhinagar Municipal Corporation':'ગાંધીનગર મહાનગરપાલિકા','District Collector Office, Gandhinagar':'જિલ્લા કલેક્ટર કચેરી, ગાંધીનગર','Collector Office, Gandhinagar':'કલેક્ટર કચેરી, ગાંધીનગર',
 'Civic services for Gandhinagar: property tax, water, sanitation, certificates and civic complaints.':'ગાંધીનગર માટે નાગરિક સેવાઓ: મિલકત વેરો, પાણી, સ્વચ્છતા, પ્રમાણપત્રો અને નાગરિક ફરિયાદો.',
 'District administration, revenue services, notices and government schemes.':'જિલ્લા વહીવટ, મહેસૂલી સેવાઓ, જાહેરનામા અને સરકારી યોજનાઓ.',
-'Visit website':'વેબસાઇટની મુલાકાત લો','Useful official links for residents.':'રહેવાસીઓ માટે ઉપયોગી સત્તાવાર લિંક્સ.'
+'Open in Google Maps':'ગૂગલ મેપ્સમાં ખોલો','Visit website':'વેબસાઇટની મુલાકાત લો','Useful official links for residents.':'રહેવાસીઓ માટે ઉપયોગી સત્તાવાર લિંક્સ.'
 };
 /* Longer / partial phrases (longest first) */
 const S=[
