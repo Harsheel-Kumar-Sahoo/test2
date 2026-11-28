@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complaint Box | Harikrushna Tenements Society</title>
+<meta name="description" content="Submit a complaint or suggestion to the Executive Committee.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<h1>Complaint Box</h1><form class="card" action="mailto:office@harikrushna-society.example" method="post" enctype="text/plain">
+<label>Your name<input name="name" required></label><label>House number<input name="house" required></label>
+<label>Category<select name="category"><option>Water</option><option>Electricity</option><option>Cleanliness</option><option>Security</option><option>Suggestion</option></select></label>
+<label>Description<textarea name="details" rows="4" required></textarea></label>
+<p style="margin-top:14px"><button class="btn" type="submit">Submit</button></p><p>Submitting opens your email app.</p></form>
+</main>
+<script src="site.js"></script>
+</body>
+</html>
