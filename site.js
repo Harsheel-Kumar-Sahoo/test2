@@ -22,7 +22,7 @@ const S=[['Harikrushna Tenements Cooperative Housing Service Society','હરિ
 let lang='en';try{lang=localStorage.getItem('hts_lang')||'en'}catch(e){}
 const O=new WeakMap();
 const tr=s=>{const k=s.trim();if(lang!=='gu')return s;if(D.hasOwnProperty(k))return s.replace(k,D[k]);let r=s;S.forEach(p=>r=r.split(p[0]).join(p[1]));return r};
-const pass=()=>{document.documentElement.lang=lang;const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;if(!O.has(n))O.set(n,n.nodeValue);n.nodeValue=tr(O.get(n))}};
+const pass=()=>{document.documentElement.lang=lang;const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;if(!O.has(n))O.set(n,n.nodeValue);n.nodeValue=tr(O.get(n))}document.querySelectorAll('img[data-gu]').forEach(i=>i.src=lang==='gu'?i.dataset.gu:i.dataset.en)};
 document.getElementById('lg').onclick=()=>{lang=lang==='en'?'gu':'en';try{localStorage.setItem('hts_lang',lang)}catch(e){}pass()};
 document.getElementById('bg').onclick=()=>document.getElementById('nv').classList.toggle('o');
 pass();
